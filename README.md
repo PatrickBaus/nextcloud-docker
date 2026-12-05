@@ -1,5 +1,8 @@
+[![GitHub release](https://img.shields.io/github/release/PatrickBaus/nextcloud-docker.svg)](https://github.com/PatrickBaus/nextcloud-docker/releases/latest)
+[![CI](https://github.com/PatrickBaus/nextcloud-docker/actions/workflows/ci.yml/badge.svg)](https://github.com/PatrickBaus/nextcloud-docker/actions/workflows/ci.yml)
+[![Update Nextcloud](https://github.com/PatrickBaus/nextcloud-docker/actions/workflows/update-nextcloud.yml/badge.svg)](https://github.com/PatrickBaus/nextcloud-docker/actions/workflows/update-nextcloud.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=flat&logo=docker&logoColor=white)](../../pkgs/container/nextcloud-docker)
+[![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=flat&logo=docker&logoColor=white)](https://github.com/PatrickBaus/nextcloud-docker/pkgs/container/nextcloud-docker)
 # Nextcloud (Alpine, nginx, PHP-FPM) in a single container
 
 A small Nextcloud image built on [Alpine Linux](https://alpinelinux.org/). One container runs [nginx](https://nginx.org/), [PHP-FPM](https://php-fpm.org/) and cron under `supervisord`. It is meant to sit behind a reverse proxy (the examples use Traefik) and to talk to a separate MariaDB container.
