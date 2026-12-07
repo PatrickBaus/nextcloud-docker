@@ -14,6 +14,7 @@ README.md
 LICENSE
 docker-compose*.yml
 docker-compose*.yaml
+requirements-workflows.txt
 
 # Secrets and local environment files, never send these to the builder
 .env
