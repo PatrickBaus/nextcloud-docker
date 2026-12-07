@@ -216,7 +216,22 @@ docker exec -u nginx nextcloud php85 /var/www/nextcloud/occ status
 Apps in `apps_installed` that are not yet compatible with the new version are disabled by the upgrade. Check them afterwards in the app store.
 
 ## Versioning
-I use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags](../../tags) available for this repository.
+Releases are tagged with the Nextcloud version they ship, e.g. `35.0.3`. If the image is rebuilt for the same Nextcloud version, for example for a new Alpine base image or other security updates, the release gets a [PEP 440](https://peps.python.org/pep-0440/#post-releases) post-release number: `35.0.3.post1`, `35.0.3.post2` and so on.
+
+Each release is published with these image tags:
+
+| Image tag | Points to |
+|---|---|
+| `35.0.3.post1` | exactly this release |
+| `35.0.3` | the newest build of Nextcloud 35.0.3, including its post-releases |
+| `35.0` | the newest release of Nextcloud 35.0 |
+| `35` | the newest release of Nextcloud 35 |
+| `latest` | the newest release |
+| `master` | the current state of the `master` branch, not a release |
+
+To pick up security updates of the image without changing the Nextcloud version, use the `X.Y.Z` tag. To pin one exact build, use the full release tag or the image digest.
+
+For the versions available, see the [tags](../../tags) available for this repository.
 
 ## Authors
 * **Patrick Baus** - *Initial work* - [PatrickBaus](https://github.com/PatrickBaus)

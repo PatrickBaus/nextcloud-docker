@@ -10,7 +10,7 @@ on:
     branches:
       - master
       - main
-    # Publish pep440 tags as releases.
+    # Publish release tags (`X.Y.Z` or `X.Y.Z.postN`, see the metadata step below) as releases.
     tags: [ '*.*.*' ]
 
 # Least privilege by default; jobs that need more declare it themselves.
@@ -223,12 +223,19 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ${{ steps.set-variables.outputs.image }}
+          # Release tags are the Nextcloud version, optionally followed by a PEP 440 post-release number for an image
+          # revision: `35.0.3` or `35.0.3.post1`. A revision rebuilds the same Nextcloud version (e.g. a new Alpine base),
+          # so it is a full release as well and moves the `X.Y.Z`, `X.Y`, `X` and `latest` tags too. The first tag below
+          # becomes the version label (`org.opencontainers.image.version`), which must equal the git tag for the Trivy
+          # workflow to find its source. `pep440` cannot be used here: for a post-release it only creates the full
+          # version tag and skips the `X.Y.Z`, `X.Y`, `X` and `latest` tags.
           tags: |
             type=ref,event=branch
             type=ref,event=pr
-            type=pep440,pattern={{version}}
-            type=pep440,pattern={{major}}
-            type=pep440,pattern={{major}}.{{minor}}
+            type=match,pattern=^\d+\.\d+\.\d+(\.post\d+)?$,group=0
+            type=match,pattern=^(\d+\.\d+\.\d+)(\.post\d+)?$,group=1
+            type=match,pattern=^(\d+\.\d+)\.\d+(\.post\d+)?$,group=1
+            type=match,pattern=^(\d+)\.\d+\.\d+(\.post\d+)?$,group=1
     outputs:
       image: ${{ steps.set-variables.outputs.image }}
       meta-json: ${{ steps.meta.outputs.json }}
