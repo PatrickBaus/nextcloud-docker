@@ -129,7 +129,6 @@ jobs:
           git diff --stat
 
       - name: Create a token of the GitHub App
-        if: steps.compare.outputs.update == 'true'
         id: app-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
@@ -139,12 +138,16 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
-      - name: Create pull request
-        if: steps.compare.outputs.update == 'true'
-        uses: Quantum-Electronic-Devices/create-pull-request@53004b9edc072770eb55f66e37d81eb8850b96ee # v1.0.1
+      # Keeps one pull request (branch bot/update-nextcloud) up to date: a newer version overwrites it instead of
+      # opening another one. Runs even without an update, so that an obsolete pull request is closed.
+      - name: Create or update pull request
+        uses: Quantum-Electronic-Devices/create-pull-request@aaf82b7e3b3eec8dd67a5b06b9fbb185591df882 # v2.0.0
         with:
           github-token: ${{ steps.app-token.outputs.token }}
-          branch: chore/update-nextcloud/${{ steps.latest.outputs.version }}
+          files: |
+            ${{ env.DOCKERFILE }}
+            ${{ env.README }}
+          branch: bot/update-nextcloud
           title: "[Docker] Bump Nextcloud to ${{ steps.latest.outputs.version }}"
           body: |
             Nextcloud **${{ steps.latest.outputs.version }}** is available on download.nextcloud.com.
@@ -157,5 +160,8 @@ jobs:
 
             After merging and deploying, run `/upgrade_nextcloud.sh` in the container. Back up the volumes and the database first.
 
-            _Opened automatically by the "Update Nextcloud version" workflow._
+            _Maintained automatically by the "Update Nextcloud version" workflow: newer versions update this pull request
+            instead of opening another one._
           labels: dependencies, docker, nextcloud
+          commit-user-name: patrickbaus-bot[bot]
+          commit-user-id: 365349461
