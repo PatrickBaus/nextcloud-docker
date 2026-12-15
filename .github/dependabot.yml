@@ -9,6 +9,12 @@ updates:
     commit-message:
       # Prefix all commit messages with "[gha] "
       prefix: "[gha] "
+    # Our own actions are updated as soon as they are released. Everything else keeps
+    # Dependabot's default cooldown of 3 days.
+    cooldown:
+      exclude:
+        - "PatrickBaus/*"
+        - "Quantum-Electronic-Devices/*"
 
   - package-ecosystem: "docker"
     directory: "/"
