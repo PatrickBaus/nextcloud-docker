@@ -216,14 +216,14 @@ docker exec -u nginx nextcloud php85 /var/www/nextcloud/occ status
 Apps in `apps_installed` that are not yet compatible with the new version are disabled by the upgrade. Check them afterwards in the app store.
 
 ## Versioning
-Releases are tagged with the Nextcloud version they ship, e.g. `35.0.3`. If the image is rebuilt for the same Nextcloud version, for example for a new Alpine base image or other security updates, the release gets a [PEP 440](https://peps.python.org/pep-0440/#post-releases) post-release number: `35.0.3.post1`, `35.0.3.post2` and so on.
+Releases are tagged with the Nextcloud version they ship, e.g. `35.0.3`. If the image is rebuilt for the same Nextcloud version, for example for a new Alpine base image or other security updates, the release gets a fourth number: `35.0.3.1`, `35.0.3.2` and so on. Older revisions were tagged `35.0.3.post1`.
 
 Each release is published with these image tags:
 
 | Image tag | Points to |
 |---|---|
-| `35.0.3.post1` | exactly this release |
-| `35.0.3` | the newest build of Nextcloud 35.0.3, including its post-releases |
+| `35.0.3.1` | exactly this release |
+| `35.0.3` | the newest build of Nextcloud 35.0.3, including its revisions |
 | `35.0` | the newest release of Nextcloud 35.0 |
 | `35` | the newest release of Nextcloud 35 |
 | `latest` | the newest release |
