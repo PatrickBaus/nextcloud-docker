@@ -141,7 +141,7 @@ jobs:
       # Keeps one pull request (branch bot/update-nextcloud) up to date: a newer version overwrites it instead of
       # opening another one. Runs even without an update, so that an obsolete pull request is closed.
       - name: Create or update pull request
-        uses: Quantum-Electronic-Devices/create-pull-request@3948000d9526c31ca9a9e44bb4ee59021d34fc84 # v2.1.1
+        uses: Quantum-Electronic-Devices/create-pull-request@aaf82b7e3b3eec8dd67a5b06b9fbb185591df882 # v2.0.0
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           files: |
