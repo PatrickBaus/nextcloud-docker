@@ -123,6 +123,7 @@ jobs:
     # port 80 (EXPOSE 80), so that is the port that has to be published.
     # The health check interval is shortened so the first check does not wait the default 30s.
     - name: Start container
+      id: start
       run: |
         docker run -d --name nextcloud \
             -p 8000:80 \
@@ -159,11 +160,11 @@ jobs:
         curl -fsS http://localhost:8000/status.php | tee /dev/stderr | jq -e 'has("installed")'
 
     - name: Show container logs
-      if: failure()
+      if: failure() && steps.start.outcome != 'skipped'
       run: docker logs nextcloud
 
     - name: Cleanup
-      if: always()
+      if: always() && steps.start.outcome != 'skipped'
       run: docker rm -fv nextcloud
 
   # The one status check to require in the rulesets. It summarises the jobs it needs, so the rulesets only have to
